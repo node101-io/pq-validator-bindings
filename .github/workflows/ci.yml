@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Alpine 3.22 ships OpenSSL 3.5, the first release with SLH-DSA (Ubuntu runners have 3.0).
+    container: alpine:3.22
+    steps:
+      - run: apk add --no-cache bash curl git jq openssl perl-utils shellcheck py3-pip
+      - run: pip install --break-system-packages opentimestamps-client==0.8.0
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: shellcheck
+        run: shellcheck -S warning scripts/verify.sh
+
+      - name: verify every package
+        run: |
+          for d in networks/*/; do
+            echo "::group::${d}"
+            bash scripts/verify.sh "$d" || fail=1
+            echo "::endgroup::"
+          done
+          exit "${fail:-0}"
