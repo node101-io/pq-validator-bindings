@@ -1,0 +1,25 @@
+{
+  "chain_id": "cosmoshub-4",
+  "height": "34433873",
+  "time": "2026-12-21T13:15:46.137358649Z",
+  "block_hash": "iZvABf/yIyJyqQaoyVWe+9m0nMZUPdj9xX+uokKT00c=",
+  "validator": {
+    "operator_address": "cosmosvaloper1lrzxwu4dmy8030waevcpft7rpxjjz26cpzvumd",
+    "consensus_pubkey": {
+      "@type": "/cosmos.crypto.ed25519.PubKey",
+      "key": "yHsfXtgIr8Drb6+pcEa141QSdlkki6AyNrLmyCwO8CA="
+    }
+  },
+  "account": {
+    "address": "cosmos1lrzxwu4dmy8030waevcpft7rpxjjz26cykcfh7",
+    "account_number": "1556093",
+    "pub_key": {
+      "@type": "/cosmos.crypto.secp256k1.PubKey",
+      "key": "A8IG8yspXO58IbI5JLkdVoOmtSmRJnYD4UHb9u1dmWZj"
+    }
+  },
+  "operator_tx": {
+    "hash": "9E22EB220D16E3D2134081849915C6C2BEAE0F53433EDD778A6053179AA591BE",
+    "height": "34433873"
+  }
+}
