@@ -1,0 +1,5 @@
+# Package files are hashed byte for byte; git must never convert line endings or encodings.
+networks/** -text -diff
+networks/**/*.json diff
+networks/**/operator.signdoc diff
+networks/**/SHA256SUMS diff
